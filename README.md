@@ -264,3 +264,4 @@ MIT License - See LICENSE file for details.
 - [Streamlit](https://streamlit.io/) for the web framework
 - [spaCy](https://spacy.io/) for NLP capabilities
 
+# Smart-Resume-Recommender
