@@ -1,0 +1,53 @@
+John Doe
+Email: john@example.com
+Phone: (555) 123-4567
+LinkedIn: linkedin.com/in/johndoe
+
+SUMMARY
+-------
+Data Scientist with 3+ years of experience in data science and machine learning. Passionate about building predictive models and deriving actionable insights from complex datasets. Strong background in statistical analysis, Python programming, and cloud deployment.
+
+EXPERIENCE
+----------
+Data Scientist | Acme Corp | 2019 - 2022
+- Built predictive models for customer churn prediction using Python, pandas, scikit-learn, and SQL
+- Developed machine learning pipelines that improved customer retention by 15%
+- Deployed production ML models using Docker and AWS (EC2, S3, Lambda)
+- Collaborated with cross-functional teams to translate business requirements into data solutions
+- Implemented A/B testing frameworks for feature evaluation
+
+Junior Data Analyst | DataTech Inc | 2018 - 2019
+- Analyzed large datasets using SQL and Python to identify business trends
+- Created dashboards and visualizations using Tableau and matplotlib
+- Automated reporting processes, reducing manual effort by 40%
+
+EDUCATION
+---------
+Master of Science in Computer Science
+University of Technology | 2018
+
+Bachelor of Science in Mathematics
+State University | 2016
+
+PROJECTS
+--------
+- Built a churn prediction model using random forests and gradient boosting, achieving 92% accuracy
+- Developed an image classification app using PyTorch for product categorization
+- Implemented a recommendation system using collaborative filtering for an e-commerce platform
+- Created an automated ETL pipeline using Apache Airflow for data processing
+
+SKILLS
+------
+Programming: Python, SQL, R
+Machine Learning: scikit-learn, PyTorch, TensorFlow, XGBoost
+Data Processing: pandas, NumPy, Spark
+Visualization: Matplotlib, Seaborn, Tableau
+Cloud: AWS (EC2, S3, Lambda), Docker
+Databases: PostgreSQL, MongoDB, MySQL
+Tools: Git, Jupyter, VS Code, Linux
+
+CERTIFICATIONS
+--------------
+- AWS Certified Machine Learning - Specialty
+- Google Data Analytics Professional Certificate
+

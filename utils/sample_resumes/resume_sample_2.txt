@@ -1,0 +1,53 @@
+Jane Smith
+Email: jane.smith@example.com
+Phone: (555) 987-6543
+GitHub: github.com/janesmith
+Portfolio: janesmith.dev
+
+SUMMARY
+-------
+Full Stack Developer with 4 years of experience in web development. Skilled in building responsive, user-friendly applications using modern JavaScript frameworks and backend technologies. Strong advocate for clean code, test-driven development, and agile methodologies.
+
+EXPERIENCE
+----------
+Senior Full Stack Developer | TechStart Inc | 2021 - Present
+- Led development of a customer-facing e-commerce platform serving 50,000+ users
+- Built responsive frontend interfaces using React, TypeScript, and Tailwind CSS
+- Developed RESTful APIs and microservices using Node.js and Express
+- Implemented CI/CD pipelines using GitHub Actions and Docker
+- Mentored junior developers and conducted code reviews
+
+Full Stack Developer | WebSolutions LLC | 2019 - 2021
+- Developed and maintained multiple web applications using React and Node.js
+- Built real-time features using WebSocket and Socket.io
+- Integrated third-party APIs including Stripe, SendGrid, and Google Maps
+- Optimized database queries reducing page load times by 60%
+
+EDUCATION
+---------
+Bachelor of Science in Information Technology
+Tech University | 2019
+
+PROJECTS
+--------
+- Built an e-commerce platform using React, Node.js, and MongoDB with Stripe payment integration
+- Developed a real-time chat application using WebSocket and Redis for message queuing
+- Implemented CI/CD pipelines using GitHub Actions and Docker for automated deployments
+- Created a portfolio website with server-side rendering using Next.js
+- Contributed to open-source projects including several React component libraries
+
+SKILLS
+------
+Frontend: JavaScript, TypeScript, React, Vue.js, HTML5, CSS3, Sass, Tailwind CSS
+Backend: Node.js, Express, Python, Django, REST APIs, GraphQL
+Databases: MongoDB, PostgreSQL, MySQL, Redis
+DevOps: Docker, Kubernetes, GitHub Actions, Jenkins, AWS, GCP
+Testing: Jest, Mocha, Cypress, React Testing Library
+Tools: Git, VS Code, Figma, Jira, Postman
+
+CERTIFICATIONS
+--------------
+- AWS Certified Developer - Associate
+- MongoDB Certified Developer
+- Meta Front-End Developer Certificate
+

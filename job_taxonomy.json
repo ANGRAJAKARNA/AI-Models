@@ -1,0 +1,572 @@
+[
+  {
+    "title": "Data Scientist",
+    "description": "Analyze complex datasets to derive insights and build predictive models. Work with stakeholders to solve business problems using statistical analysis and machine learning techniques.",
+    "skills": ["python", "sql", "machine learning", "statistics", "pandas", "numpy", "scikit-learn", "data visualization", "jupyter", "r"],
+    "domain": "IT"
+  },
+  {
+    "title": "ML Engineer",
+    "description": "Design, build, and deploy machine learning models at scale. Optimize model performance and integrate ML solutions into production systems.",
+    "skills": ["python", "machine learning", "deep learning", "tensorflow", "pytorch", "docker", "kubernetes", "mlops", "aws", "sql"],
+    "domain": "IT"
+  },
+  {
+    "title": "Data Engineer",
+    "description": "Build and maintain data pipelines and infrastructure. Design scalable data architectures and ensure data quality and availability for analytics.",
+    "skills": ["python", "sql", "spark", "airflow", "aws", "gcp", "kafka", "hadoop", "etl", "data warehousing", "docker"],
+    "domain": "IT"
+  },
+  {
+    "title": "Backend Developer",
+    "description": "Develop server-side logic, APIs, and database integrations. Build scalable and secure backend systems for web and mobile applications.",
+    "skills": ["python", "java", "node.js", "sql", "rest api", "postgresql", "mongodb", "docker", "git", "microservices"],
+    "domain": "IT"
+  },
+  {
+    "title": "Frontend Developer",
+    "description": "Create responsive and interactive user interfaces. Implement designs and collaborate with backend teams to integrate APIs.",
+    "skills": ["javascript", "react", "html", "css", "typescript", "vue.js", "webpack", "git", "responsive design", "sass"],
+    "domain": "IT"
+  },
+  {
+    "title": "Full Stack Developer",
+    "description": "Develop both client-side and server-side software. Handle end-to-end development from database design to user interface implementation.",
+    "skills": ["javascript", "react", "node.js", "python", "sql", "mongodb", "html", "css", "docker", "git", "rest api"],
+    "domain": "IT"
+  },
+  {
+    "title": "DevOps Engineer",
+    "description": "Automate infrastructure and deployment processes. Implement CI/CD pipelines and ensure system reliability and scalability.",
+    "skills": ["docker", "kubernetes", "aws", "terraform", "jenkins", "git", "linux", "python", "ansible", "ci/cd", "monitoring"],
+    "domain": "IT"
+  },
+  {
+    "title": "NLP Engineer",
+    "description": "Develop natural language processing solutions. Build text classification, sentiment analysis, and language understanding systems.",
+    "skills": ["python", "nlp", "deep learning", "transformers", "hugging face", "pytorch", "tensorflow", "spacy", "nltk", "machine learning"],
+    "domain": "IT"
+  },
+  {
+    "title": "Computer Vision Engineer",
+    "description": "Build image and video analysis systems. Develop object detection, image classification, and visual recognition solutions.",
+    "skills": ["python", "computer vision", "opencv", "deep learning", "pytorch", "tensorflow", "cnn", "image processing", "yolo", "machine learning"],
+    "domain": "IT"
+  },
+  {
+    "title": "AI Research Intern",
+    "description": "Conduct research in artificial intelligence and machine learning. Implement and evaluate novel algorithms and contribute to research publications.",
+    "skills": ["python", "machine learning", "deep learning", "pytorch", "tensorflow", "research", "mathematics", "statistics", "jupyter", "git"],
+    "domain": "IT"
+  },
+  {
+    "title": "QA Automation Engineer",
+    "description": "Design and implement automated testing frameworks. Ensure software quality through comprehensive test coverage and continuous testing practices.",
+    "skills": ["python", "selenium", "automation testing", "java", "git", "ci/cd", "api testing", "pytest", "javascript", "test planning"],
+    "domain": "IT"
+  },
+  {
+    "title": "Cyber Security Analyst",
+    "description": "Monitor and protect systems from security threats. Conduct vulnerability assessments and implement security measures.",
+    "skills": ["security", "networking", "linux", "python", "firewalls", "penetration testing", "siem", "encryption", "compliance", "incident response"],
+    "domain": "IT"
+  },
+  {
+    "title": "Cloud Engineer",
+    "description": "Design and manage cloud infrastructure. Implement cloud solutions and ensure high availability and scalability of cloud services.",
+    "skills": ["aws", "azure", "gcp", "terraform", "docker", "kubernetes", "networking", "linux", "python", "cloud architecture"],
+    "domain": "IT"
+  },
+  {
+    "title": "Accountant",
+    "description": "Manage financial records, prepare financial statements, and ensure compliance with tax regulations. Handle accounts payable/receivable and perform reconciliations.",
+    "skills": ["tally", "accounting", "gst", "tax returns", "excel", "financial reporting", "book keeping", "auditing", "ms office", "quickbooks"],
+    "domain": "Finance"
+  },
+  {
+    "title": "Financial Analyst",
+    "description": "Analyze financial data, create financial models, and provide insights for business decisions. Prepare budgets, forecasts, and investment recommendations.",
+    "skills": ["excel", "financial modeling", "accounting", "data analysis", "powerpoint", "budgeting", "forecasting", "sql", "financial reporting", "valuation"],
+    "domain": "Finance"
+  },
+  {
+    "title": "Tax Consultant",
+    "description": "Provide tax planning and compliance services. Prepare tax returns, advise on tax strategies, and ensure compliance with tax laws and regulations.",
+    "skills": ["tax returns", "gst", "income tax", "tax planning", "accounting", "tally", "excel", "financial reporting", "compliance", "auditing"],
+    "domain": "Finance"
+  },
+  {
+    "title": "Audit Associate",
+    "description": "Conduct financial audits and internal control assessments. Review financial statements, identify risks, and ensure regulatory compliance.",
+    "skills": ["auditing", "accounting", "excel", "financial reporting", "compliance", "internal controls", "risk assessment", "tally", "gst", "documentation"],
+    "domain": "Finance"
+  },
+  {
+    "title": "Accounts Executive",
+    "description": "Manage day-to-day accounting operations including invoicing, payments, and bank reconciliations. Maintain accurate financial records and assist with month-end closing.",
+    "skills": ["tally", "accounting", "excel", "book keeping", "invoicing", "bank reconciliation", "gst", "ms office", "accounts payable", "accounts receivable"],
+    "domain": "Finance"
+  },
+  {
+    "title": "Investment Banker",
+    "description": "Advise clients on mergers, acquisitions, and capital raising. Conduct financial analysis and valuation for corporate transactions.",
+    "skills": ["financial modeling", "valuation", "excel", "powerpoint", "accounting", "m&a", "capital markets", "due diligence", "presentation", "analysis"],
+    "domain": "Finance"
+  },
+  {
+    "title": "HR Executive",
+    "description": "Handle recruitment, employee onboarding, and HR operations. Manage employee records, payroll coordination, and ensure HR policy compliance.",
+    "skills": ["recruitment", "hr management", "excel", "communication", "employee relations", "payroll", "onboarding", "ms office", "hris", "compliance"],
+    "domain": "HR"
+  },
+  {
+    "title": "HR Manager",
+    "description": "Lead HR department operations, develop HR policies, and manage employee lifecycle. Handle performance management and organizational development.",
+    "skills": ["hr management", "recruitment", "performance management", "employee relations", "training", "compliance", "leadership", "communication", "payroll", "hris"],
+    "domain": "HR"
+  },
+  {
+    "title": "Talent Acquisition Specialist",
+    "description": "Source and recruit top talent for the organization. Manage end-to-end recruitment process and build talent pipelines.",
+    "skills": ["recruitment", "sourcing", "interviewing", "linkedin", "ats", "communication", "negotiation", "employer branding", "networking", "screening"],
+    "domain": "HR"
+  },
+  {
+    "title": "Business Analyst",
+    "description": "Bridge the gap between business needs and technical solutions. Gather requirements, document processes, and recommend improvements.",
+    "skills": ["excel", "sql", "requirements gathering", "documentation", "communication", "process improvement", "powerpoint", "data analysis", "stakeholder management", "agile"],
+    "domain": "Business"
+  },
+  {
+    "title": "Product Manager",
+    "description": "Define product vision and roadmap. Work with engineering, design, and stakeholders to deliver products that meet customer needs.",
+    "skills": ["product management", "roadmap", "agile", "communication", "stakeholder management", "analytics", "user research", "prioritization", "jira", "strategy"],
+    "domain": "Business"
+  },
+  {
+    "title": "Product Analyst",
+    "description": "Analyze product metrics and user behavior. Provide data-driven insights to guide product decisions and improve user experience.",
+    "skills": ["sql", "excel", "data visualization", "analytics", "tableau", "statistics", "a/b testing", "product management", "communication", "python"],
+    "domain": "Business"
+  },
+  {
+    "title": "Marketing Executive",
+    "description": "Plan and execute marketing campaigns. Manage social media, content creation, and analyze campaign performance to drive brand awareness.",
+    "skills": ["digital marketing", "social media", "content creation", "excel", "communication", "seo", "google analytics", "marketing strategy", "copywriting", "campaigns"],
+    "domain": "Marketing"
+  },
+  {
+    "title": "Digital Marketing Manager",
+    "description": "Lead digital marketing strategy and campaigns. Manage SEO, SEM, social media, and email marketing to drive customer acquisition.",
+    "skills": ["digital marketing", "seo", "sem", "google ads", "social media", "analytics", "email marketing", "content strategy", "marketing automation", "leadership"],
+    "domain": "Marketing"
+  },
+  {
+    "title": "Content Writer",
+    "description": "Create engaging content for various platforms. Write blogs, articles, social media posts, and marketing copy.",
+    "skills": ["writing", "content creation", "seo", "blogging", "copywriting", "editing", "research", "social media", "communication", "creativity"],
+    "domain": "Marketing"
+  },
+  {
+    "title": "Sales Executive",
+    "description": "Generate leads, manage customer relationships, and achieve sales targets. Present products/services and negotiate deals with clients.",
+    "skills": ["sales", "communication", "negotiation", "crm", "customer relationship", "presentation", "excel", "lead generation", "target achievement", "networking"],
+    "domain": "Sales"
+  },
+  {
+    "title": "Sales Manager",
+    "description": "Lead sales team to achieve revenue targets. Develop sales strategies, manage key accounts, and drive business growth.",
+    "skills": ["sales", "leadership", "team management", "crm", "negotiation", "strategy", "forecasting", "customer relationship", "communication", "target achievement"],
+    "domain": "Sales"
+  },
+  {
+    "title": "Business Development Manager",
+    "description": "Identify and pursue new business opportunities. Build partnerships, negotiate deals, and drive revenue growth.",
+    "skills": ["business development", "sales", "negotiation", "networking", "strategy", "communication", "presentation", "crm", "market research", "partnership"],
+    "domain": "Sales"
+  },
+  {
+    "title": "Administrative Assistant",
+    "description": "Provide administrative support including scheduling, correspondence, and document management. Coordinate meetings and maintain office operations.",
+    "skills": ["ms office", "excel", "communication", "scheduling", "documentation", "powerpoint", "word", "organization", "data entry", "filing"],
+    "domain": "Administration"
+  },
+  {
+    "title": "Office Manager",
+    "description": "Oversee daily office operations and administrative staff. Manage facilities, supplies, and ensure smooth office functioning.",
+    "skills": ["office management", "administration", "ms office", "communication", "organization", "budgeting", "vendor management", "leadership", "scheduling", "facilities"],
+    "domain": "Administration"
+  },
+  {
+    "title": "Customer Support Executive",
+    "description": "Handle customer inquiries, resolve complaints, and provide product/service information. Ensure customer satisfaction and maintain support documentation.",
+    "skills": ["communication", "customer service", "problem solving", "excel", "crm", "email", "phone support", "documentation", "patience", "multitasking"],
+    "domain": "Support"
+  },
+  {
+    "title": "Customer Success Manager",
+    "description": "Ensure customer satisfaction and retention. Build relationships, handle escalations, and drive product adoption.",
+    "skills": ["customer success", "communication", "relationship management", "crm", "problem solving", "product knowledge", "analytics", "onboarding", "retention", "upselling"],
+    "domain": "Support"
+  },
+  {
+    "title": "Operations Manager",
+    "description": "Oversee daily operations and improve operational efficiency. Manage teams, processes, and ensure quality delivery.",
+    "skills": ["operations", "process improvement", "team management", "excel", "communication", "problem solving", "budgeting", "vendor management", "quality control", "leadership"],
+    "domain": "Operations"
+  },
+  {
+    "title": "Supply Chain Analyst",
+    "description": "Analyze and optimize supply chain processes. Manage inventory, logistics, and vendor relationships.",
+    "skills": ["supply chain", "logistics", "excel", "inventory management", "data analysis", "erp", "vendor management", "forecasting", "procurement", "optimization"],
+    "domain": "Operations"
+  },
+  {
+    "title": "Graphic Designer",
+    "description": "Create visual designs for marketing, branding, and digital platforms. Design logos, brochures, social media graphics, and presentations.",
+    "skills": ["photoshop", "illustrator", "graphic design", "creativity", "typography", "branding", "adobe creative suite", "figma", "ui design", "visual communication"],
+    "domain": "Design"
+  },
+  {
+    "title": "UI/UX Designer",
+    "description": "Design user interfaces and experiences for digital products. Conduct user research, create wireframes, and build prototypes.",
+    "skills": ["figma", "ui design", "ux design", "user research", "wireframing", "prototyping", "adobe xd", "usability testing", "design thinking", "interaction design"],
+    "domain": "Design"
+  },
+  {
+    "title": "Staff Nurse",
+    "description": "Provide patient care in hospitals and healthcare facilities. Monitor vital signs, administer medications, and assist doctors in medical procedures.",
+    "skills": ["patient care", "nursing", "vital signs", "medication administration", "bls", "acls", "clinical skills", "documentation", "infection control", "communication"],
+    "domain": "Medical"
+  },
+  {
+    "title": "Medical Lab Technician",
+    "description": "Perform laboratory tests and analyze samples. Operate lab equipment, maintain records, and ensure quality control in diagnostic testing.",
+    "skills": ["laboratory testing", "sample analysis", "microscopy", "blood tests", "urinalysis", "quality control", "lab equipment", "documentation", "pathology", "hematology"],
+    "domain": "Medical"
+  },
+  {
+    "title": "Pharmacist",
+    "description": "Dispense medications, counsel patients on drug usage, and ensure medication safety. Manage pharmacy operations and inventory.",
+    "skills": ["pharmacology", "dispensing", "patient counseling", "medication management", "drug interactions", "inventory management", "prescription review", "healthcare", "clinical pharmacy", "compounding"],
+    "domain": "Medical"
+  },
+  {
+    "title": "Physiotherapist",
+    "description": "Provide physical therapy treatments to patients. Assess conditions, develop treatment plans, and help patients recover mobility and function.",
+    "skills": ["physiotherapy", "rehabilitation", "exercise therapy", "manual therapy", "patient assessment", "treatment planning", "musculoskeletal", "electrotherapy", "mobility", "patient care"],
+    "domain": "Medical"
+  },
+  {
+    "title": "Medical Receptionist",
+    "description": "Manage front desk operations in healthcare facilities. Schedule appointments, handle patient records, and coordinate with medical staff.",
+    "skills": ["appointment scheduling", "patient records", "medical terminology", "billing", "insurance verification", "communication", "ms office", "emr", "customer service", "multitasking"],
+    "domain": "Medical"
+  },
+  {
+    "title": "Healthcare Administrator",
+    "description": "Manage operations of healthcare facilities. Oversee staff, budgets, compliance, and ensure quality healthcare delivery.",
+    "skills": ["healthcare management", "administration", "budgeting", "compliance", "staff management", "quality assurance", "medical billing", "emr", "healthcare regulations", "leadership"],
+    "domain": "Medical"
+  },
+  {
+    "title": "Radiologist Technician",
+    "description": "Operate imaging equipment to produce diagnostic images. Position patients, ensure safety protocols, and assist radiologists.",
+    "skills": ["radiology", "x-ray", "ct scan", "mri", "patient positioning", "radiation safety", "imaging equipment", "pacs", "anatomy", "patient care"],
+    "domain": "Medical"
+  },
+  {
+    "title": "Medical Coder",
+    "description": "Assign medical codes to patient diagnoses and procedures for billing and insurance purposes. Ensure accuracy and compliance with coding standards.",
+    "skills": ["medical coding", "icd-10", "cpt coding", "medical terminology", "billing", "insurance claims", "compliance", "documentation", "anatomy", "ehr"],
+    "domain": "Medical"
+  },
+  {
+    "title": "Clinical Research Associate",
+    "description": "Monitor and coordinate clinical trials. Ensure compliance with protocols, collect data, and liaise with research sites.",
+    "skills": ["clinical trials", "gcp", "research protocols", "data collection", "monitoring", "regulatory compliance", "documentation", "medical terminology", "analysis", "communication"],
+    "domain": "Medical"
+  },
+  {
+    "title": "Dental Hygienist",
+    "description": "Provide preventive dental care. Clean teeth, examine patients for oral diseases, and educate on dental hygiene practices.",
+    "skills": ["dental hygiene", "teeth cleaning", "oral examination", "patient education", "dental instruments", "x-rays", "periodontal care", "infection control", "patient care", "documentation"],
+    "domain": "Medical"
+  },
+  {
+    "title": "Fine Artist",
+    "description": "Create original artwork including paintings, sculptures, and illustrations. Exhibit work in galleries and sell to collectors.",
+    "skills": ["painting", "drawing", "sculpture", "illustration", "creativity", "color theory", "composition", "art history", "portfolio", "exhibition"],
+    "domain": "Arts"
+  },
+  {
+    "title": "Art Teacher",
+    "description": "Teach art techniques and concepts to students. Develop curriculum, conduct classes, and nurture creative abilities.",
+    "skills": ["teaching", "art education", "drawing", "painting", "curriculum development", "classroom management", "creativity", "student assessment", "art history", "communication"],
+    "domain": "Arts"
+  },
+  {
+    "title": "Photographer",
+    "description": "Capture professional photographs for events, portraits, products, or journalism. Edit and deliver high-quality images.",
+    "skills": ["photography", "photo editing", "lightroom", "photoshop", "camera operation", "lighting", "composition", "portrait photography", "event photography", "creativity"],
+    "domain": "Arts"
+  },
+  {
+    "title": "Video Editor",
+    "description": "Edit video content for films, commercials, social media, and other media. Apply effects, transitions, and ensure quality output.",
+    "skills": ["video editing", "premiere pro", "after effects", "final cut pro", "color grading", "motion graphics", "storytelling", "audio editing", "creativity", "attention to detail"],
+    "domain": "Arts"
+  },
+  {
+    "title": "Animator",
+    "description": "Create animations for films, games, advertisements, and digital media. Design characters, storyboards, and bring visuals to life.",
+    "skills": ["animation", "2d animation", "3d animation", "maya", "blender", "after effects", "character design", "storyboarding", "rigging", "creativity"],
+    "domain": "Arts"
+  },
+  {
+    "title": "Music Teacher",
+    "description": "Teach music theory and instrument playing to students. Develop lesson plans and nurture musical talent.",
+    "skills": ["music theory", "teaching", "instrument", "piano", "guitar", "vocals", "curriculum development", "student assessment", "patience", "communication"],
+    "domain": "Arts"
+  },
+  {
+    "title": "Music Producer",
+    "description": "Produce and mix music tracks. Work with artists, manage recording sessions, and create final audio productions.",
+    "skills": ["music production", "mixing", "mastering", "ableton", "fl studio", "pro tools", "audio engineering", "sound design", "creativity", "collaboration"],
+    "domain": "Arts"
+  },
+  {
+    "title": "Interior Designer",
+    "description": "Design interior spaces for homes, offices, and commercial buildings. Create layouts, select materials, and manage design projects.",
+    "skills": ["interior design", "autocad", "sketchup", "3ds max", "space planning", "color theory", "material selection", "client management", "creativity", "visualization"],
+    "domain": "Arts"
+  },
+  {
+    "title": "Fashion Designer",
+    "description": "Design clothing and accessories. Create sketches, select fabrics, and oversee production of fashion collections.",
+    "skills": ["fashion design", "sketching", "pattern making", "sewing", "fabric knowledge", "trend analysis", "adobe illustrator", "creativity", "garment construction", "portfolio"],
+    "domain": "Arts"
+  },
+  {
+    "title": "Theatre Actor",
+    "description": "Perform in theatrical productions. Interpret characters, memorize scripts, and collaborate with directors and cast members.",
+    "skills": ["acting", "theatre", "voice modulation", "body language", "script interpretation", "improvisation", "memorization", "collaboration", "stage presence", "emotional expression"],
+    "domain": "Arts"
+  },
+  {
+    "title": "Dance Instructor",
+    "description": "Teach dance techniques and choreography. Conduct classes, develop routines, and prepare students for performances.",
+    "skills": ["dance", "choreography", "teaching", "classical dance", "contemporary", "rhythm", "body coordination", "patience", "creativity", "performance"],
+    "domain": "Arts"
+  },
+  {
+    "title": "Art Director",
+    "description": "Lead visual style and creative direction for projects. Oversee design teams and ensure cohesive visual communication.",
+    "skills": ["art direction", "creative direction", "visual design", "branding", "team leadership", "adobe creative suite", "concept development", "client presentation", "photography direction", "typography"],
+    "domain": "Arts"
+  },
+  {
+    "title": "Museum Curator",
+    "description": "Manage museum collections and exhibitions. Research artifacts, plan displays, and preserve cultural heritage.",
+    "skills": ["curation", "art history", "research", "exhibition planning", "collection management", "preservation", "documentation", "public speaking", "writing", "cultural knowledge"],
+    "domain": "Arts"
+  },
+  {
+    "title": "Civil Engineer",
+    "description": "Design and oversee construction of infrastructure projects including roads, bridges, buildings, and water systems. Ensure structural integrity and compliance with regulations.",
+    "skills": ["autocad", "civil engineering", "structural analysis", "surveying", "construction management", "staad pro", "revit", "project management", "concrete design", "geotechnical"],
+    "domain": "Engineering"
+  },
+  {
+    "title": "Structural Engineer",
+    "description": "Analyze and design structural systems for buildings and infrastructure. Ensure safety and stability of structures under various loads.",
+    "skills": ["structural analysis", "staad pro", "etabs", "autocad", "steel design", "concrete design", "foundation design", "load calculations", "building codes", "structural drawings"],
+    "domain": "Engineering"
+  },
+  {
+    "title": "Site Engineer",
+    "description": "Supervise construction activities on site. Ensure quality, safety, and timely completion of construction projects.",
+    "skills": ["site supervision", "construction", "autocad", "quality control", "safety management", "quantity surveying", "project coordination", "material management", "civil engineering", "reporting"],
+    "domain": "Engineering"
+  },
+  {
+    "title": "Construction Project Manager",
+    "description": "Manage construction projects from planning to completion. Coordinate teams, budgets, schedules, and ensure project delivery.",
+    "skills": ["project management", "construction", "budgeting", "scheduling", "primavera", "ms project", "contract management", "team leadership", "risk management", "stakeholder management"],
+    "domain": "Engineering"
+  },
+  {
+    "title": "Quantity Surveyor",
+    "description": "Estimate and manage costs for construction projects. Prepare bills of quantities, valuations, and cost reports.",
+    "skills": ["quantity surveying", "cost estimation", "bill of quantities", "tendering", "contracts", "measurement", "autocad", "excel", "cost control", "valuation"],
+    "domain": "Engineering"
+  },
+  {
+    "title": "Transportation Engineer",
+    "description": "Design and plan transportation systems including roads, highways, and traffic systems. Conduct traffic studies and optimize transportation networks.",
+    "skills": ["transportation planning", "traffic engineering", "highway design", "autocad", "gis", "traffic simulation", "road design", "transportation modeling", "civil engineering", "urban planning"],
+    "domain": "Engineering"
+  },
+  {
+    "title": "Environmental Engineer",
+    "description": "Develop solutions for environmental problems. Design systems for waste management, pollution control, and sustainable development.",
+    "skills": ["environmental engineering", "waste management", "water treatment", "pollution control", "environmental impact assessment", "sustainability", "autocad", "gis", "regulatory compliance", "remediation"],
+    "domain": "Engineering"
+  },
+  {
+    "title": "Mechanical Engineer",
+    "description": "Design and develop mechanical systems and components. Work on machinery, engines, and manufacturing processes.",
+    "skills": ["mechanical design", "autocad", "solidworks", "catia", "thermodynamics", "fluid mechanics", "manufacturing", "machine design", "fea", "gd&t"],
+    "domain": "Engineering"
+  },
+  {
+    "title": "Design Engineer",
+    "description": "Create detailed designs for mechanical components and systems. Develop 3D models, drawings, and specifications.",
+    "skills": ["solidworks", "autocad", "catia", "3d modeling", "product design", "engineering drawings", "gd&t", "design analysis", "prototyping", "bom"],
+    "domain": "Engineering"
+  },
+  {
+    "title": "Manufacturing Engineer",
+    "description": "Develop and optimize manufacturing processes. Improve production efficiency, quality, and reduce costs.",
+    "skills": ["manufacturing processes", "lean manufacturing", "six sigma", "process optimization", "cnc", "tooling", "quality control", "autocad", "production planning", "kaizen"],
+    "domain": "Engineering"
+  },
+  {
+    "title": "Maintenance Engineer",
+    "description": "Ensure reliability and availability of machinery and equipment. Plan and execute preventive and corrective maintenance.",
+    "skills": ["maintenance planning", "preventive maintenance", "troubleshooting", "plc", "hydraulics", "pneumatics", "electrical systems", "cmms", "root cause analysis", "equipment repair"],
+    "domain": "Engineering"
+  },
+  {
+    "title": "HVAC Engineer",
+    "description": "Design heating, ventilation, and air conditioning systems. Calculate loads, select equipment, and ensure thermal comfort.",
+    "skills": ["hvac design", "autocad", "revit mep", "load calculation", "ductwork", "refrigeration", "energy efficiency", "building codes", "commissioning", "thermodynamics"],
+    "domain": "Engineering"
+  },
+  {
+    "title": "Quality Engineer",
+    "description": "Ensure product quality through inspection, testing, and process control. Implement quality management systems.",
+    "skills": ["quality control", "iso 9001", "inspection", "testing", "spc", "root cause analysis", "quality audits", "documentation", "corrective actions", "six sigma"],
+    "domain": "Engineering"
+  },
+  {
+    "title": "Production Engineer",
+    "description": "Optimize production processes and workflows. Ensure efficient manufacturing operations and meet production targets.",
+    "skills": ["production planning", "process improvement", "lean manufacturing", "scheduling", "inventory management", "quality control", "erp", "team management", "efficiency", "troubleshooting"],
+    "domain": "Engineering"
+  },
+  {
+    "title": "CAD Designer",
+    "description": "Create technical drawings and 3D models using CAD software. Prepare detailed designs for manufacturing and construction.",
+    "skills": ["autocad", "solidworks", "catia", "creo", "3d modeling", "2d drafting", "technical drawings", "gd&t", "bom", "engineering drawings"],
+    "domain": "Engineering"
+  },
+  {
+    "title": "Aerospace Engineer",
+    "description": "Design and develop aircraft, spacecraft, and missiles. Work on aerodynamics, propulsion systems, and structural design.",
+    "skills": ["aerospace engineering", "aerodynamics", "propulsion", "structural analysis", "catia", "ansys", "cfd", "flight mechanics", "aircraft design", "composites"],
+    "domain": "Engineering"
+  },
+  {
+    "title": "Avionics Engineer",
+    "description": "Design and maintain electronic systems for aircraft. Work on navigation, communication, and flight control systems.",
+    "skills": ["avionics", "electronics", "embedded systems", "navigation systems", "radar", "communication systems", "flight control", "testing", "matlab", "certification"],
+    "domain": "Engineering"
+  },
+  {
+    "title": "Aircraft Maintenance Engineer",
+    "description": "Inspect, maintain, and repair aircraft. Ensure airworthiness and compliance with aviation regulations.",
+    "skills": ["aircraft maintenance", "inspection", "troubleshooting", "aviation regulations", "dgca", "safety", "documentation", "hydraulics", "avionics", "engine maintenance"],
+    "domain": "Engineering"
+  },
+  {
+    "title": "Propulsion Engineer",
+    "description": "Design and develop propulsion systems for aircraft and spacecraft. Work on engines, turbines, and rocket propulsion.",
+    "skills": ["propulsion systems", "jet engines", "turbomachinery", "thermodynamics", "cfd", "combustion", "ansys", "testing", "performance analysis", "rocket propulsion"],
+    "domain": "Engineering"
+  },
+  {
+    "title": "Flight Test Engineer",
+    "description": "Plan and conduct flight tests for aircraft. Analyze test data and ensure aircraft performance meets specifications.",
+    "skills": ["flight testing", "data analysis", "instrumentation", "test planning", "matlab", "telemetry", "safety protocols", "documentation", "performance evaluation", "aviation"],
+    "domain": "Engineering"
+  },
+  {
+    "title": "Automotive Engineer",
+    "description": "Design and develop automotive systems and components. Work on vehicle performance, safety, and efficiency.",
+    "skills": ["automotive engineering", "vehicle dynamics", "catia", "matlab", "engine design", "chassis", "powertrain", "testing", "automotive standards", "vehicle integration"],
+    "domain": "Engineering"
+  },
+  {
+    "title": "Vehicle Design Engineer",
+    "description": "Design vehicle components and systems. Create 3D models, conduct simulations, and develop vehicle architectures.",
+    "skills": ["vehicle design", "catia", "solidworks", "3d modeling", "bih", "chassis design", "styling", "ergonomics", "crash simulation", "packaging"],
+    "domain": "Engineering"
+  },
+  {
+    "title": "Powertrain Engineer",
+    "description": "Design and develop vehicle powertrain systems including engines, transmissions, and drivetrains.",
+    "skills": ["powertrain", "engine design", "transmission", "drivetrain", "matlab", "simulink", "testing", "calibration", "hybrid systems", "ev powertrain"],
+    "domain": "Engineering"
+  },
+  {
+    "title": "Automotive Testing Engineer",
+    "description": "Plan and execute tests on automotive components and vehicles. Ensure quality, safety, and performance standards.",
+    "skills": ["automotive testing", "test planning", "vehicle testing", "data acquisition", "labview", "durability testing", "nvh", "crash testing", "emissions testing", "documentation"],
+    "domain": "Engineering"
+  },
+  {
+    "title": "EV Battery Engineer",
+    "description": "Design and develop battery systems for electric vehicles. Work on battery management, thermal systems, and integration.",
+    "skills": ["battery systems", "lithium-ion", "bms", "thermal management", "matlab", "simulink", "testing", "cell design", "ev integration", "safety"],
+    "domain": "Engineering"
+  },
+  {
+    "title": "Embedded Systems Engineer",
+    "description": "Develop embedded software and hardware for automotive applications. Work on ECUs, sensors, and control systems.",
+    "skills": ["embedded systems", "c programming", "automotive protocols", "can bus", "microcontrollers", "rtos", "autosar", "testing", "debugging", "hardware interface"],
+    "domain": "Engineering"
+  },
+  {
+    "title": "CFD Engineer",
+    "description": "Perform computational fluid dynamics simulations for engineering applications. Analyze fluid flow, heat transfer, and aerodynamics.",
+    "skills": ["cfd", "ansys fluent", "star-ccm+", "meshing", "fluid dynamics", "heat transfer", "aerodynamics", "simulation", "post-processing", "validation"],
+    "domain": "Engineering"
+  },
+  {
+    "title": "FEA Engineer",
+    "description": "Perform finite element analysis for structural and thermal simulations. Validate designs and optimize performance.",
+    "skills": ["fea", "ansys", "abaqus", "hypermesh", "structural analysis", "thermal analysis", "fatigue analysis", "meshing", "simulation", "optimization"],
+    "domain": "Engineering"
+  },
+  {
+    "title": "Tool Design Engineer",
+    "description": "Design tools, dies, and fixtures for manufacturing. Create detailed designs for production tooling.",
+    "skills": ["tool design", "die design", "fixture design", "autocad", "solidworks", "catia", "sheet metal", "injection molding", "manufacturing", "gd&t"],
+    "domain": "Engineering"
+  },
+  {
+    "title": "Piping Engineer",
+    "description": "Design piping systems for industrial plants. Create layouts, specifications, and ensure compliance with codes.",
+    "skills": ["piping design", "autocad", "pdms", "sp3d", "isometrics", "stress analysis", "p&id", "piping codes", "material selection", "plant layout"],
+    "domain": "Engineering"
+  },
+  {
+    "title": "Process Engineer",
+    "description": "Design and optimize industrial processes. Improve efficiency, quality, and safety of manufacturing operations.",
+    "skills": ["process engineering", "process design", "optimization", "simulation", "troubleshooting", "safety", "quality control", "documentation", "continuous improvement", "lean"],
+    "domain": "Engineering"
+  },
+  {
+    "title": "Robotics Engineer",
+    "description": "Design and develop robotic systems. Work on mechanical design, control systems, and programming of robots.",
+    "skills": ["robotics", "robot programming", "plc", "automation", "mechanical design", "control systems", "sensors", "ros", "python", "industrial robots"],
+    "domain": "Engineering"
+  },
+  {
+    "title": "Automation Engineer",
+    "description": "Design and implement automation solutions for manufacturing. Program PLCs, HMIs, and integrate automated systems.",
+    "skills": ["automation", "plc programming", "scada", "hmi", "industrial automation", "instrumentation", "control systems", "troubleshooting", "siemens", "allen bradley"],
+    "domain": "Engineering"
+  }
+]

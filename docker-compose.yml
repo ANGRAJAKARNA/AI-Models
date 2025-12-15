@@ -1,0 +1,27 @@
+# Smart Resume Recommender - Docker Compose Configuration
+version: '3.8'
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8501:8501"
+    volumes:
+      # Mount job taxonomy for easy editing without rebuild
+      - ./job_taxonomy.json:/app/job_taxonomy.json:ro
+      # Mount sample resumes
+      - ./utils/sample_resumes:/app/utils/sample_resumes:ro
+    environment:
+      - STREAMLIT_SERVER_PORT=8501
+      - STREAMLIT_SERVER_ADDRESS=0.0.0.0
+    restart: unless-stopped
+    # Resource limits (adjust based on your system)
+    deploy:
+      resources:
+        limits:
+          memory: 4G
+        reservations:
+          memory: 2G
+
