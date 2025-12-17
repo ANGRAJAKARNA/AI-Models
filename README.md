@@ -23,7 +23,7 @@ A production-ready Streamlit application that parses resumes (PDF/DOCX/TXT/Image
 
 ```bash
 # Clone the repository
-git clone https://github.com/yourusername/smart-resume-recommender.git
+git clone https://github.com/NaveenKumar-Eng01/smart-resume-recommender.git
 cd smart-resume-recommender
 
 # Create virtual environment (recommended)

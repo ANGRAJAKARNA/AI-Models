@@ -48,80 +48,169 @@ def escape_html(text: str) -> str:
 
 
 def render_custom_css():
-    """Inject custom CSS for resume recommender styling."""
+    """Inject custom CSS for resume recommender styling - Teal/White Professional Theme."""
     st.markdown("""
     <style>
+        /* ============================================
+           TEAL/WHITE PROFESSIONAL THEME
+           Color Palette:
+           - Primary Teal: #00a99d
+           - Dark Teal: #006666
+           - Light Teal: #e0f7f7
+           - Background: #ffffff
+           - Light Gray: #f8fafc
+           - Text Dark: #1e293b
+           - Text Light: #64748b
+        ============================================ */
+        
+        /* Global page styling */
+        .stApp {
+            background: linear-gradient(180deg, #f8fafc 0%, #ffffff 50%, #e0f7f7 100%);
+        }
+        
+        /* Ensure all text is visible */
+        .stApp, .stApp p, .stApp span, .stApp div {
+            color: #1e293b;
+        }
+        
+        /* Main content area */
+        [data-testid="stAppViewContainer"] {
+            color: #1e293b;
+        }
+        
+        /* Text input fields */
+        [data-testid="stTextArea"] textarea,
+        [data-testid="stTextInput"] input {
+            background-color: #ffffff !important;
+            color: #1e293b !important;
+        }
+        
         /* Main container styling */
         .main-header {
             font-size: 2.5rem;
             font-weight: 700;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+            color: #006666;
             margin-bottom: 0.5rem;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .main-header::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(90deg, #00a99d, #006666);
+            border-radius: 2px;
         }
         
         .sub-header {
-            color: #6c757d;
+            color: #64748b;
             font-size: 1.1rem;
             margin-bottom: 2rem;
+            line-height: 1.6;
         }
         
         /* Skill pills styling */
         .skill-pill {
             display: inline-block;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: #00a99d;
             color: white;
-            padding: 6px 14px;
-            border-radius: 20px;
+            padding: 8px 16px;
+            border-radius: 25px;
             margin: 4px;
             font-size: 0.85rem;
             font-weight: 500;
+            box-shadow: 0 2px 8px rgba(0, 169, 157, 0.3);
+            transition: all 0.3s ease;
+        }
+        
+        .skill-pill:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 169, 157, 0.4);
         }
         
         .skill-pill-matched {
-            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            background: linear-gradient(135deg, #00a99d 0%, #00c9b7 100%);
+            border: 2px solid #008b8b;
         }
         
         .skill-pill-missing {
-            background: linear-gradient(135deg, #eb3349 0%, #f45c43 100%);
+            background: #f8fafc;
+            color: #006666;
+            border: 2px dashed #00a99d;
+            box-shadow: none;
         }
         
         /* Job card styling */
         .job-card {
-            background: white;
-            border-radius: 12px;
-            padding: 20px;
-            margin: 15px 0;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
-            border-left: 4px solid #667eea;
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 24px;
+            margin: 20px 0;
+            box-shadow: 0 4px 20px rgba(0, 102, 102, 0.1);
+            border-top: 4px solid #00a99d;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .job-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100px;
+            height: 100px;
+            background: radial-gradient(circle at top right, rgba(0, 169, 157, 0.1), transparent);
+            pointer-events: none;
+        }
+        
+        .job-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 30px rgba(0, 102, 102, 0.15);
         }
         
         .job-title {
-            font-size: 1.3rem;
+            font-size: 1.4rem;
             font-weight: 600;
-            color: #2d3748;
+            color: #006666;
             margin-bottom: 8px;
         }
         
         .job-score {
             font-size: 1.1rem;
             font-weight: 700;
-            color: #667eea;
+            color: #ffffff;
+            background: linear-gradient(135deg, #00a99d, #006666);
+            padding: 6px 16px;
+            border-radius: 20px;
         }
         
         .job-description {
-            color: #4a5568;
+            color: #64748b;
             font-size: 0.95rem;
-            margin: 10px 0;
+            margin: 12px 0;
+            line-height: 1.6;
         }
         
         /* Quick profile card */
         .profile-card {
-            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
-            border-radius: 12px;
-            padding: 20px;
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 24px;
             margin: 15px 0;
+            box-shadow: 0 4px 20px rgba(0, 102, 102, 0.08);
+            border: 1px solid #e0f7f7;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        
+        .profile-card:hover {
+            border-color: #00a99d;
+            box-shadow: 0 6px 25px rgba(0, 102, 102, 0.12);
         }
         
         .profile-stat {
@@ -130,68 +219,229 @@ def render_custom_css():
         }
         
         .profile-stat-value {
-            font-size: 2rem;
+            font-size: 2.2rem;
             font-weight: 700;
-            color: #667eea;
+            color: #00a99d;
+            line-height: 1.2;
         }
         
         .profile-stat-label {
             font-size: 0.85rem;
-            color: #6c757d;
+            color: #64748b;
             text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-top: 8px;
         }
         
         /* Project snippet */
         .project-snippet {
-            background: #f8f9fa;
-            border-radius: 8px;
-            padding: 12px 16px;
-            margin: 8px 0;
-            border-left: 3px solid #667eea;
+            background: #f8fafc;
+            border-radius: 12px;
+            padding: 16px 20px;
+            margin: 10px 0;
+            border-left: 4px solid #00a99d;
             font-size: 0.9rem;
-            color: #4a5568;
+            color: #1e293b;
+            line-height: 1.6;
+            transition: all 0.3s ease;
+        }
+        
+        .project-snippet:hover {
+            background: #e0f7f7;
+            border-left-color: #006666;
         }
         
         /* Upskilling suggestion */
         .upskill-item {
-            background: linear-gradient(135deg, #fff9c4 0%, #fff59d 100%);
-            border-radius: 8px;
-            padding: 10px 16px;
-            margin: 6px 0;
+            background: linear-gradient(135deg, #e0f7f7 0%, #f0fffe 100%);
+            border-radius: 12px;
+            padding: 14px 20px;
+            margin: 8px 0;
             font-size: 0.95rem;
+            color: #006666;
+            border: 1px solid rgba(0, 169, 157, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 10px;
         }
         
         /* Section headers */
         .section-header {
-            font-size: 1.2rem;
+            font-size: 1.3rem;
             font-weight: 600;
-            color: #2d3748;
-            margin: 20px 0 10px 0;
-            padding-bottom: 8px;
-            border-bottom: 2px solid #667eea;
+            color: #006666;
+            margin: 24px 0 12px 0;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #00a99d;
+            display: flex;
+            align-items: center;
+            gap: 8px;
         }
         
         /* Explanation box */
         .explain-box {
-            background: #e8f4fd;
-            border-radius: 8px;
-            padding: 15px;
-            margin-top: 10px;
+            background: #e0f7f7;
+            border-radius: 12px;
+            padding: 18px;
+            margin-top: 12px;
             font-size: 0.9rem;
+            color: #006666;
+            border: 1px solid rgba(0, 169, 157, 0.3);
         }
         
         /* Warning/info boxes */
         .warning-box {
-            background: #fff3cd;
-            border-radius: 8px;
-            padding: 15px;
-            border-left: 4px solid #ffc107;
-            margin: 10px 0;
+            background: #fef9e7;
+            border-radius: 12px;
+            padding: 16px 20px;
+            border-left: 4px solid #f1c40f;
+            margin: 12px 0;
+            color: #7d6608;
+        }
+        
+        /* Streamlit element overrides */
+        .stButton > button {
+            background: linear-gradient(135deg, #00a99d 0%, #006666 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            padding: 12px 24px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 169, 157, 0.3);
+        }
+        
+        .stButton > button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 169, 157, 0.4);
+        }
+        
+        .stButton > button[kind="primary"] {
+            background: linear-gradient(135deg, #00a99d 0%, #008b8b 100%);
+        }
+        
+        /* File uploader styling */
+        .stFileUploader {
+            border: 2px dashed #00a99d;
+            border-radius: 12px;
+            padding: 20px;
+            background: #f8fafc;
+        }
+        
+        .stFileUploader:hover {
+            border-color: #006666;
+            background: #e0f7f7;
+        }
+        
+        /* Text area styling */
+        .stTextArea textarea {
+            border: 2px solid #e0f7f7;
+            border-radius: 10px;
+            background: #ffffff !important;
+            color: #1e293b !important;
+            transition: all 0.3s ease;
+        }
+        
+        .stTextArea textarea:focus {
+            border-color: #00a99d;
+            box-shadow: 0 0 0 3px rgba(0, 169, 157, 0.2);
+        }
+        
+        .stTextArea textarea:disabled {
+            background: #f8fafc !important;
+            color: #1e293b !important;
+            opacity: 1 !important;
+        }
+        
+        /* Expander styling */
+        .streamlit-expanderHeader {
+            background: #f8fafc;
+            border-radius: 10px;
+            border: 1px solid #e0f7f7;
+            color: #006666;
+        }
+        
+        .streamlit-expanderHeader:hover {
+            background: #e0f7f7;
+            border-color: #00a99d;
+        }
+        
+        /* Sidebar styling */
+        [data-testid="stSidebar"] {
+            background: linear-gradient(180deg, #006666 0%, #004d4d 100%);
+        }
+        
+        [data-testid="stSidebar"] .stMarkdown {
+            color: #ffffff;
+        }
+        
+        [data-testid="stSidebar"] .stButton > button {
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: white;
+        }
+        
+        [data-testid="stSidebar"] .stButton > button:hover {
+            background: rgba(255, 255, 255, 0.25);
+        }
+        
+        /* Info/success/warning message boxes */
+        .stAlert {
+            border-radius: 12px;
+            border: none;
+        }
+        
+        /* Tabs styling */
+        .stTabs [data-baseweb="tab-list"] {
+            gap: 8px;
+        }
+        
+        .stTabs [data-baseweb="tab"] {
+            background: #f8fafc;
+            border-radius: 10px 10px 0 0;
+            border: 1px solid #e0f7f7;
+            color: #64748b;
+        }
+        
+        .stTabs [aria-selected="true"] {
+            background: #00a99d;
+            color: white;
+            border-color: #00a99d;
+        }
+        
+        /* Download button */
+        .stDownloadButton > button {
+            background: linear-gradient(135deg, #006666 0%, #004d4d 100%);
+        }
+        
+        /* Spinner */
+        .stSpinner > div {
+            border-top-color: #00a99d !important;
         }
         
         /* Hide Streamlit branding */
         #MainMenu {visibility: hidden;}
         footer {visibility: hidden;}
+        
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #f8fafc;
+            border-radius: 4px;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: #00a99d;
+            border-radius: 4px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: #006666;
+        }
     </style>
     """, unsafe_allow_html=True)
 

@@ -38,21 +38,21 @@ def render_skill_pills(skills: list[str], pill_class: str = "skill-pill") -> str
 
 
 def render_job_card(job: dict, show_explanation: bool = False, resume_text: str = "") -> None:
-    """Render a job recommendation card."""
+    """Render a job recommendation card - Teal Professional Theme."""
     score_pct = int(job["score"] * 100)
     title = escape_html(job['title'])
     description = escape_html(job['description'])
     domain = escape_html(job.get('domain', 'General'))
     
-    # Domain badge color based on category
+    # Domain badge color based on category - Teal theme variations
     domain_colors = {
-        "IT": "#6366f1", "Finance": "#10b981", "HR": "#f59e0b",
-        "Marketing": "#ec4899", "Sales": "#ef4444", "Design": "#8b5cf6",
-        "Operations": "#06b6d4", "Administration": "#64748b",
-        "Support": "#14b8a6", "Business": "#3b82f6",
-        "Medical": "#dc2626", "Arts": "#a855f7", "Engineering": "#f97316"
+        "IT": "#00a99d", "Finance": "#006666", "HR": "#008b8b",
+        "Marketing": "#00c9b7", "Sales": "#004d4d", "Design": "#20b2aa",
+        "Operations": "#00897b", "Administration": "#26a69a",
+        "Support": "#4db6ac", "Business": "#00796b",
+        "Medical": "#009688", "Arts": "#00bfa5", "Engineering": "#00695c"
     }
-    domain_color = domain_colors.get(domain, "#6b7280")
+    domain_color = domain_colors.get(domain, "#00a99d")
     
     st.markdown(f"""
     <div class="job-card">
@@ -94,130 +94,327 @@ def render_job_card(job: dict, show_explanation: bool = False, resume_text: str 
 
 
 def render_landing_page():
-    """Render the landing/intro page for resume recommender."""
+    """Render the landing/intro page for resume recommender - Teal Professional Theme."""
     
-    # Back button to AI Hub
-    if st.button("🏠 ← Back to AI Hub", key="back_to_hub_landing"):
-        st.session_state.current_page = "home"
-        st.rerun()
-    
-    # Custom CSS for landing page
+    # Custom CSS for landing page - Teal/White Professional Theme
     st.markdown("""
     <style>
+        /* ============================================
+           LANDING PAGE - TEAL PROFESSIONAL THEME
+        ============================================ */
+        
+        /* Page background */
+        .stApp {
+            background: linear-gradient(180deg, #ffffff 0%, #f8fafc 50%, #e0f7f7 100%);
+        }
+        
         /* Hero section */
         .hero-container {
             text-align: center;
-            padding: 60px 20px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
-            border-radius: 20px;
-            margin-bottom: 40px;
-            box-shadow: 0 20px 60px rgba(102, 126, 234, 0.4);
+            padding: 80px 40px;
+            background: linear-gradient(135deg, #00a99d 0%, #006666 50%, #004d4d 100%);
+            border-radius: 24px;
+            margin-bottom: 50px;
+            box-shadow: 0 25px 80px rgba(0, 102, 102, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-container::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            pointer-events: none;
+        }
+        
+        .hero-container::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -10%;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(255,255,255,0.08) 0%, transparent 70%);
+            pointer-events: none;
+        }
+        
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-bottom: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.3);
         }
         
         .hero-title {
-            font-size: 3.5rem;
+            font-size: 3.2rem;
             font-weight: 800;
             color: white;
-            margin-bottom: 15px;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+            margin-bottom: 20px;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            letter-spacing: -0.5px;
         }
         
         .hero-subtitle {
-            font-size: 1.4rem;
-            color: rgba(255,255,255,0.95);
-            margin-bottom: 30px;
-            max-width: 700px;
+            font-size: 1.25rem;
+            color: rgba(255,255,255,0.9);
+            margin-bottom: 40px;
+            max-width: 650px;
             margin-left: auto;
             margin-right: auto;
-            line-height: 1.6;
+            line-height: 1.7;
         }
         
         .hero-stats {
             display: flex;
             justify-content: center;
-            gap: 50px;
-            margin-top: 30px;
+            gap: 60px;
+            margin-top: 40px;
+            flex-wrap: wrap;
         }
         
         .hero-stat {
             text-align: center;
+            background: rgba(255,255,255,0.15);
+            padding: 20px 30px;
+            border-radius: 16px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+            min-width: 120px;
         }
         
         .hero-stat-value {
-            font-size: 2.5rem;
+            font-size: 2.8rem;
             font-weight: 700;
             color: white;
+            line-height: 1.1;
         }
         
         .hero-stat-label {
-            font-size: 0.9rem;
-            color: rgba(255,255,255,0.8);
+            font-size: 0.85rem;
+            color: rgba(255,255,255,0.85);
             text-transform: uppercase;
-            letter-spacing: 1px;
+            letter-spacing: 1.5px;
+            margin-top: 8px;
+        }
+        
+        /* Section titles */
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #006666;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+        
+        .section-subtitle {
+            font-size: 1rem;
+            color: #64748b;
+            text-align: center;
+            margin-bottom: 40px;
         }
         
         /* Feature cards */
         .feature-card {
-            background: white;
-            border-radius: 16px;
-            padding: 30px;
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 35px 25px;
             text-align: center;
-            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 8px 30px rgba(0, 102, 102, 0.08);
+            transition: all 0.4s ease;
             height: 100%;
-            border: 1px solid #f0f0f0;
+            border: 1px solid #e0f7f7;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #00a99d, #006666);
+            opacity: 0;
+            transition: opacity 0.3s ease;
         }
         
         .feature-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+            transform: translateY(-8px);
+            box-shadow: 0 20px 50px rgba(0, 102, 102, 0.15);
+            border-color: #00a99d;
+        }
+        
+        .feature-card:hover::before {
+            opacity: 1;
+        }
+        
+        .feature-icon-wrapper {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #e0f7f7 0%, #f0fffe 100%);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            border: 2px solid #00a99d;
         }
         
         .feature-icon {
-            font-size: 3rem;
-            margin-bottom: 15px;
+            font-size: 2rem;
         }
         
         .feature-title {
-            font-size: 1.3rem;
+            font-size: 1.15rem;
             font-weight: 600;
-            color: #2d3748;
-            margin-bottom: 10px;
+            color: #006666;
+            margin-bottom: 12px;
         }
         
         .feature-desc {
-            font-size: 0.95rem;
-            color: #6b7280;
-            line-height: 1.6;
+            font-size: 0.9rem;
+            color: #64748b;
+            line-height: 1.7;
         }
         
         /* Domain badges */
-        .domain-badge {
-            display: inline-block;
-            padding: 8px 16px;
-            margin: 5px;
+        .domains-container {
+            background: #ffffff;
             border-radius: 20px;
-            font-size: 0.85rem;
-            font-weight: 500;
-            color: white;
+            padding: 40px;
+            box-shadow: 0 8px 30px rgba(0, 102, 102, 0.08);
+            border: 1px solid #e0f7f7;
+            text-align: center;
         }
         
-        /* CTA container */
+        .domain-badge {
+            display: inline-block;
+            padding: 10px 20px;
+            margin: 6px;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: white;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+        }
+        
+        .domain-badge:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+        }
+        
+        /* CTA section */
         .cta-container {
             text-align: center;
-            padding: 40px;
+            padding: 50px 40px;
+            background: linear-gradient(135deg, #f8fafc 0%, #e0f7f7 100%);
+            border-radius: 24px;
+            margin-top: 50px;
+            border: 2px solid #00a99d;
+        }
+        
+        .cta-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #006666;
+            margin-bottom: 15px;
+        }
+        
+        .cta-subtitle {
+            font-size: 1.05rem;
+            color: #64748b;
+            margin-bottom: 30px;
+        }
+        
+        /* How it works steps */
+        .steps-container {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin: 40px 0;
+        }
+        
+        .step-item {
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 25px;
+            text-align: center;
+            width: 200px;
+            box-shadow: 0 6px 25px rgba(0, 102, 102, 0.08);
+            border: 1px solid #e0f7f7;
+            position: relative;
+        }
+        
+        .step-number {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #00a99d, #006666);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin: 0 auto 15px;
+        }
+        
+        .step-title {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #006666;
+            margin-bottom: 8px;
+        }
+        
+        .step-desc {
+            font-size: 0.85rem;
+            color: #64748b;
+        }
+        
+        /* Back button styling */
+        .back-btn-container .stButton > button {
+            background: #ffffff;
+            color: #006666;
+            border: 2px solid #00a99d;
+            padding: 8px 20px;
+            font-weight: 600;
+        }
+        
+        .back-btn-container .stButton > button:hover {
+            background: #e0f7f7;
         }
     </style>
     """, unsafe_allow_html=True)
     
+    # Back button to AI Hub
+    st.markdown('<div class="back-btn-container">', unsafe_allow_html=True)
+    if st.button("🏠 ← Back to AI Hub", key="back_to_hub_landing"):
+        st.session_state.current_page = "home"
+        st.rerun()
+    st.markdown('</div>', unsafe_allow_html=True)
+    
     # Hero Section
     st.markdown("""
     <div class="hero-container">
-        <h1 class="hero-title">🎯 Smart Resume Recommender</h1>
+        <span class="hero-badge">✨ AI-Powered Career Matching</span>
+        <h1 class="hero-title">Smart Resume Recommender</h1>
         <p class="hero-subtitle">
-            Upload your resume and get AI-powered job recommendations instantly. 
-            Our intelligent system analyzes your skills, experience, and education 
-            to match you with the perfect career opportunities.
+            Getting you to your dream career. Upload your resume and discover 
+            personalized job recommendations powered by advanced AI analysis 
+            of your skills, experience, and education.
         </p>
         <div class="hero-stats">
             <div class="hero-stat">
@@ -236,45 +433,79 @@ def render_landing_page():
     </div>
     """, unsafe_allow_html=True)
     
-    # Features Section
-    st.markdown("### ✨ Key Features")
+    # How It Works Section
+    st.markdown('<h2 class="section-title">How It Works</h2>', unsafe_allow_html=True)
+    st.markdown('<p class="section-subtitle">Three simple steps to your perfect career match</p>', unsafe_allow_html=True)
+    
+    st.markdown("""
+    <div class="steps-container">
+        <div class="step-item">
+            <div class="step-number">1</div>
+            <div class="step-title">Upload Resume</div>
+            <div class="step-desc">PDF, DOCX, TXT, or even images</div>
+        </div>
+        <div class="step-item">
+            <div class="step-number">2</div>
+            <div class="step-title">AI Analysis</div>
+            <div class="step-desc">Skills & experience extraction</div>
+        </div>
+        <div class="step-item">
+            <div class="step-number">3</div>
+            <div class="step-title">Get Matches</div>
+            <div class="step-desc">Personalized job recommendations</div>
+        </div>
+    </div>
+    """, unsafe_allow_html=True)
+    
     st.markdown("")
+    
+    # Features Section
+    st.markdown('<h2 class="section-title">Key Features</h2>', unsafe_allow_html=True)
+    st.markdown('<p class="section-subtitle">Why professionals trust our recommendation engine</p>', unsafe_allow_html=True)
     
     col1, col2, col3, col4 = st.columns(4)
     
     with col1:
         st.markdown("""
         <div class="feature-card">
-            <div class="feature-icon">📄</div>
+            <div class="feature-icon-wrapper">
+                <span class="feature-icon">📄</span>
+            </div>
             <div class="feature-title">Multi-Format Support</div>
-            <div class="feature-desc">Upload PDF, DOCX, TXT files or even images. Our OCR technology handles scanned documents too.</div>
+            <div class="feature-desc">Upload PDF, DOCX, TXT files or images. Our OCR technology handles scanned documents.</div>
         </div>
         """, unsafe_allow_html=True)
     
     with col2:
         st.markdown("""
         <div class="feature-card">
-            <div class="feature-icon">🧠</div>
+            <div class="feature-icon-wrapper">
+                <span class="feature-icon">🧠</span>
+            </div>
             <div class="feature-title">AI-Powered Analysis</div>
-            <div class="feature-desc">Advanced NLP extracts skills, experience, and education. Semantic matching finds the best job fits.</div>
+            <div class="feature-desc">Advanced NLP extracts skills, experience, and education with semantic matching.</div>
         </div>
         """, unsafe_allow_html=True)
     
     with col3:
         st.markdown("""
         <div class="feature-card">
-            <div class="feature-icon">🎯</div>
+            <div class="feature-icon-wrapper">
+                <span class="feature-icon">🎯</span>
+            </div>
             <div class="feature-title">Domain Detection</div>
-            <div class="feature-desc">Automatically detects your field - IT, Finance, Medical, Engineering, Arts & more.</div>
+            <div class="feature-desc">Automatically detects your field - IT, Finance, Medical, Engineering & more.</div>
         </div>
         """, unsafe_allow_html=True)
     
     with col4:
         st.markdown("""
         <div class="feature-card">
-            <div class="feature-icon">📊</div>
+            <div class="feature-icon-wrapper">
+                <span class="feature-icon">📊</span>
+            </div>
             <div class="feature-title">Skill Gap Analysis</div>
-            <div class="feature-desc">See matched skills, missing skills, and get personalized upskilling recommendations.</div>
+            <div class="feature-desc">See matched & missing skills with personalized upskilling recommendations.</div>
         </div>
         """, unsafe_allow_html=True)
     
@@ -282,41 +513,246 @@ def render_landing_page():
     st.markdown("")
     
     # Supported Domains
-    st.markdown("### 🌐 Supported Domains")
-    st.markdown("")
+    st.markdown('<h2 class="section-title">Supported Domains</h2>', unsafe_allow_html=True)
+    st.markdown('<p class="section-subtitle">Comprehensive coverage across all major industries</p>', unsafe_allow_html=True)
     
     domains = [
-        ("IT", "#6366f1"), ("Finance", "#10b981"), ("HR", "#f59e0b"),
-        ("Marketing", "#ec4899"), ("Sales", "#ef4444"), ("Design", "#8b5cf6"),
-        ("Medical", "#dc2626"), ("Arts", "#a855f7"), ("Engineering", "#f97316"),
-        ("Operations", "#06b6d4"), ("Administration", "#64748b"), ("Support", "#14b8a6")
+        ("IT", "#00a99d"), ("Finance", "#006666"), ("HR", "#008b8b"),
+        ("Marketing", "#00c9b7"), ("Sales", "#004d4d"), ("Design", "#20b2aa"),
+        ("Medical", "#00a99d"), ("Arts", "#006666"), ("Engineering", "#008b8b"),
+        ("Operations", "#00c9b7"), ("Administration", "#004d4d"), ("Support", "#20b2aa")
     ]
     
+    st.markdown('<div class="domains-container">', unsafe_allow_html=True)
     domain_html = " ".join([f'<span class="domain-badge" style="background: {color};">{name}</span>' for name, color in domains])
-    st.markdown(f'<div style="text-align: center;">{domain_html}</div>', unsafe_allow_html=True)
+    st.markdown(f'{domain_html}', unsafe_allow_html=True)
+    st.markdown('</div>', unsafe_allow_html=True)
     
     st.markdown("")
-    st.markdown("")
     
-    # CTA Button
-    st.markdown('<div class="cta-container">', unsafe_allow_html=True)
+    # CTA Section
+    st.markdown("""
+    <div class="cta-container">
+        <h2 class="cta-title">Ready to Find Your Perfect Match?</h2>
+        <p class="cta-subtitle">Upload your resume now and get instant AI-powered job recommendations</p>
+    </div>
+    """, unsafe_allow_html=True)
     
     col1, col2, col3 = st.columns([1, 2, 1])
     with col2:
         if st.button("🚀 Upload Your Resume Now", type="primary", use_container_width=True):
             st.session_state.resume_page = "upload"
             st.rerun()
-    
-    st.markdown('</div>', unsafe_allow_html=True)
 
 
 def render_upload_page():
-    """Render the main upload and analysis interface."""
+    """Render the main upload and analysis interface - Teal Professional Theme."""
     
     render_custom_css()
     
+    # Additional upload page specific CSS
+    st.markdown("""
+    <style>
+        /* Upload page specific styles */
+        .upload-header-container {
+            background: linear-gradient(135deg, #ffffff 0%, #e0f7f7 100%);
+            padding: 30px 40px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            border: 1px solid #00a99d;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .upload-header-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #00a99d, #006666, #00a99d);
+        }
+        
+        .page-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #006666;
+            margin: 0 0 10px 0;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .page-title-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #00a99d, #006666);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+        
+        .page-subtitle {
+            color: #64748b;
+            font-size: 1.05rem;
+            margin: 0;
+            line-height: 1.6;
+        }
+        
+        /* Upload section card */
+        .upload-section {
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 25px;
+            box-shadow: 0 4px 20px rgba(0, 102, 102, 0.08);
+            border: 1px solid #e0f7f7;
+            margin-bottom: 20px;
+        }
+        
+        .upload-section-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #006666;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid #e0f7f7;
+        }
+        
+        /* Results card */
+        .results-card {
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 25px;
+            box-shadow: 0 4px 20px rgba(0, 102, 102, 0.08);
+            border: 1px solid #e0f7f7;
+        }
+        
+        /* Navigation buttons */
+        .nav-btn-row {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+        
+        .nav-btn {
+            background: #ffffff;
+            color: #006666;
+            border: 2px solid #00a99d;
+            padding: 10px 20px;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .nav-btn:hover {
+            background: #e0f7f7;
+            border-color: #006666;
+        }
+        
+        /* Domain info badge */
+        .domain-info {
+            background: linear-gradient(135deg, #e0f7f7 0%, #f0fffe 100%);
+            border: 1px solid #00a99d;
+            border-radius: 12px;
+            padding: 15px 20px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .domain-info-icon {
+            font-size: 1.5rem;
+        }
+        
+        .domain-info-text {
+            color: #006666;
+            font-weight: 500;
+        }
+        
+        /* Recommendations header */
+        .reco-header {
+            background: linear-gradient(135deg, #00a99d 0%, #006666 100%);
+            color: white;
+            padding: 20px 25px;
+            border-radius: 16px 16px 0 0;
+            margin: 30px 0 0 0;
+        }
+        
+        .reco-header h2 {
+            margin: 0;
+            font-size: 1.4rem;
+            font-weight: 600;
+        }
+        
+        /* Resume preview text area - ensure visibility */
+        [data-testid="stTextArea"] textarea {
+            background-color: #f8fafc !important;
+            color: #1e293b !important;
+            border: 2px solid #e0f7f7 !important;
+            border-radius: 10px !important;
+            font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace !important;
+            font-size: 0.9rem !important;
+            line-height: 1.6 !important;
+            padding: 15px !important;
+        }
+        
+        [data-testid="stTextArea"] textarea:disabled {
+            background-color: #f0fffe !important;
+            color: #1e293b !important;
+            opacity: 1 !important;
+            -webkit-text-fill-color: #1e293b !important;
+        }
+        
+        /* Preview container styling */
+        .resume-preview-container {
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 5px;
+            border: 1px solid #e0f7f7;
+            margin-bottom: 15px;
+        }
+        
+        /* Code block styling for resume preview */
+        [data-testid="stCode"] {
+            background: #f8fafc !important;
+            border-radius: 10px !important;
+            border: 1px solid #e0f7f7 !important;
+        }
+        
+        [data-testid="stCode"] pre {
+            background: #f8fafc !important;
+            color: #1e293b !important;
+            padding: 15px !important;
+            border-radius: 10px !important;
+            font-size: 0.85rem !important;
+            line-height: 1.7 !important;
+            white-space: pre-wrap !important;
+            word-wrap: break-word !important;
+            max-height: 250px !important;
+            overflow-y: auto !important;
+        }
+        
+        [data-testid="stCode"] code {
+            color: #1e293b !important;
+            background: transparent !important;
+        }
+    </style>
+    """, unsafe_allow_html=True)
+    
     # Back buttons - to intro and to AI Hub
-    col_hub, col_back, col_title = st.columns([1, 1, 10])
+    col_hub, col_back, col_spacer = st.columns([1, 1, 10])
     with col_hub:
         if st.button("🏠 Hub", help="Back to AI Model Hub"):
             st.session_state.current_page = "home"
@@ -326,10 +762,16 @@ def render_upload_page():
             st.session_state.resume_page = "landing"
             st.rerun()
     
-    with col_title:
-        st.markdown('<h1 class="main-header">📄 Smart Resume Recommender</h1>', unsafe_allow_html=True)
-    
-    st.markdown('<p class="sub-header">Upload your resume to get AI-powered job recommendations based on your skills and experience.</p>', unsafe_allow_html=True)
+    # Page header
+    st.markdown("""
+    <div class="upload-header-container">
+        <h1 class="page-title">
+            <span class="page-title-icon">📄</span>
+            Smart Resume Recommender
+        </h1>
+        <p class="page-subtitle">Upload your resume to get AI-powered job recommendations based on your skills and experience.</p>
+    </div>
+    """, unsafe_allow_html=True)
     
     # Initialize session state
     if "resume_text" not in st.session_state:
@@ -471,11 +913,11 @@ def render_upload_page():
             all_skills = get_all_skills_from_taxonomy(st.session_state.jobs)
             extracted_skills = extract_skills(resume_text, all_skills)
             
-            # Display preview safely using st.text_area (avoids HTML rendering issues)
-            # Clean the text before display
+            # Display preview safely - using code block for better visibility
             clean_preview = clean_text(preview_text)
-            with st.container():
-                st.text_area("Resume Content", clean_preview, height=200, disabled=True, label_visibility="collapsed")
+            st.markdown('<div class="resume-preview-container">', unsafe_allow_html=True)
+            st.code(clean_preview, language=None)
+            st.markdown('</div>', unsafe_allow_html=True)
             
             # Quick Profile
             st.markdown('<p class="section-header">👤 Quick Profile</p>', unsafe_allow_html=True)
