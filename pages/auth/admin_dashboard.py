@@ -94,6 +94,9 @@ def render_admin_css():
         /* ============================================
            SIDEBAR STYLING
            ============================================ */
+        /* Hide default Streamlit page navigation */
+        [data-testid="stSidebarNav"] {display: none !important;}
+        
         [data-testid="stSidebar"] {
             background: linear-gradient(180deg, 
                 rgba(15, 23, 42, 0.98) 0%, 

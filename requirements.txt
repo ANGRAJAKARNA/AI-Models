@@ -1,4 +1,4 @@
-# Smart Resume Recommender - Dependencies
+# CareerMatch AI - Dependencies
 # Python 3.10+ required
 
 # Web framework

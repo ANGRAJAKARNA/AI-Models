@@ -1,2 +1,2 @@
-# Smart Resume Recommender - Test Suite
+# CareerMatch AI - Test Suite
 

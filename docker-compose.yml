@@ -1,4 +1,4 @@
-# Smart Resume Recommender - Docker Compose Configuration
+# CareerMatch AI - Docker Compose Configuration
 version: '3.8'
 
 services:

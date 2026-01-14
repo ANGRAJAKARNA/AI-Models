@@ -1,5 +1,5 @@
 """
-Smart Resume Recommender Page.
+CareerMatch AI - Resume Recommender Page.
 
 Upload resumes and get AI-powered job recommendations based on skills and experience.
 """
@@ -23,6 +23,15 @@ from utils.job_recommender import (
     get_upskilling_suggestions,
     get_top_matching_sentences,
     generate_report
+)
+from utils.ats_analyzer import calculate_ats_score
+from utils.salary_estimator import estimate_salary_range, format_salary_display, get_salary_insights
+from utils.analytics import (
+    calculate_profile_strength,
+    analyze_skill_gaps,
+    get_market_insights,
+    generate_improvement_roadmap,
+    calculate_competitiveness_score
 )
 
 # Configuration
@@ -410,7 +419,7 @@ def render_landing_page():
     st.markdown("""
     <div class="hero-container">
         <span class="hero-badge">✨ AI-Powered Career Matching</span>
-        <h1 class="hero-title">Smart Resume Recommender</h1>
+        <h1 class="hero-title">CareerMatch AI</h1>
         <p class="hero-subtitle">
             Getting you to your dream career. Upload your resume and discover 
             personalized job recommendations powered by advanced AI analysis 
@@ -767,7 +776,7 @@ def render_upload_page():
     <div class="upload-header-container">
         <h1 class="page-title">
             <span class="page-title-icon">📄</span>
-            Smart Resume Recommender
+            CareerMatch AI
         </h1>
         <p class="page-subtitle">Upload your resume to get AI-powered job recommendations based on your skills and experience.</p>
     </div>
@@ -972,24 +981,84 @@ def render_upload_page():
                     st.markdown(f'<div class="project-snippet">{escape_html(project)}</div>', unsafe_allow_html=True)
             else:
                 st.info("No project descriptions detected.")
+            
+            st.markdown("---")
+            
+            # ATS Compatibility Analysis (NEW FEATURE)
+            st.markdown('<p class="section-header">🎯 ATS Compatibility</p>', unsafe_allow_html=True)
+            ats_result = calculate_ats_score(resume_text, extracted_skills)
+            display_ats_score_card(ats_result)
+            
+            st.markdown("")
+            
+            # Salary Estimation (NEW FEATURE)
+            st.markdown('<p class="section-header">💰 Estimated Salary Range</p>', unsafe_allow_html=True)
+            # Detect domain from recommendations if available
+            domain = None
+            if st.session_state.analysis_done and "temp_recommendations" in st.session_state:
+                recs = st.session_state.temp_recommendations
+                if recs and len(recs) > 0:
+                    domain = recs[0].get("detected_domains", [None])[0]
+            
+            salary_data = estimate_salary_range(extracted_skills, years, domain)
+            display_salary_card(salary_data)
     
     # Job Recommendations Section (Full Width)
     if st.session_state.resume_text and st.session_state.analysis_done:
         st.markdown("---")
-        st.markdown('<p class="section-header">🎯 Recommended Jobs</p>', unsafe_allow_html=True)
         
         with st.spinner("Analyzing resume and finding best job matches..."):
             recommendations = recommend_jobs(
                 st.session_state.resume_text,
                 st.session_state.jobs
             )
+            # Store for salary estimation
+            st.session_state.temp_recommendations = recommendations
         
         if recommendations:
-            # Get extracted skills for report
+            # Get extracted skills for analytics
             all_skills = get_all_skills_from_taxonomy(st.session_state.jobs)
             extracted_skills = extract_skills(st.session_state.resume_text, all_skills)
+            degree = extract_degree(st.session_state.resume_text)
+            years = extract_years_experience(st.session_state.resume_text)
             projects = extract_projects(st.session_state.resume_text)
             
+            # Get detected domain
+            detected_domains = recommendations[0].get("detected_domains", ["General"])
+            domain_str = ", ".join(detected_domains)
+            domain = detected_domains[0] if detected_domains else None
+            
+            # Calculate ATS score and salary for analytics
+            ats_result = calculate_ats_score(st.session_state.resume_text, extracted_skills)
+            salary_data = estimate_salary_range(extracted_skills, years, domain)
+            
+            # Calculate profile strength
+            profile_strength = calculate_profile_strength(
+                st.session_state.resume_text,
+                extracted_skills,
+                years,
+                ats_result["score"],
+                degree
+            )
+            
+            # Display Analytics Dashboard (NEW FEATURE)
+            st.markdown('<div class="analytics-dashboard">', unsafe_allow_html=True)
+            display_analytics_dashboard(
+                profile_strength,
+                ats_result,
+                salary_data,
+                recommendations,
+                extracted_skills,
+                domain
+            )
+            st.markdown('</div>', unsafe_allow_html=True)
+            
+            st.markdown("---")
+            st.markdown('<p class="section-header">🎯 Recommended Jobs</p>', unsafe_allow_html=True)
+            st.markdown("---")
+            st.markdown('<p class="section-header">🎯 Recommended Jobs</p>', unsafe_allow_html=True)
+        
+        if recommendations:
             # Show detected domain(s)
             detected_domains = recommendations[0].get("detected_domains", ["General"])
             domain_str = ", ".join(detected_domains)
@@ -1048,6 +1117,239 @@ def render_upload_page():
     
     elif not st.session_state.resume_text:
         st.info("👆 Upload a resume or paste text to get started. Click 'Run Sample' to try with a demo resume.")
+
+
+def display_ats_score_card(ats_result: dict):
+    """Display ATS compatibility score card."""
+    score = ats_result["score"]
+    rating = ats_result["rating"]
+    color = ats_result["color"]
+    
+    st.markdown(f"""
+    <div class="ats-score-container">
+        <div class="ats-score-circle" style="border-color: {color}; color: {color};">
+            {score}
+        </div>
+        <div class="ats-score-text">ATS Compatibility Score</div>
+        <div class="ats-score-rating" style="color: {color};">{rating}</div>
+    </div>
+    """, unsafe_allow_html=True)
+    
+    # Show recommendations
+    if ats_result["recommendations"]:
+        st.markdown("**Recommendations:**")
+        for rec in ats_result["recommendations"]:
+            priority_class = ""
+            if rec["priority"] == "High":
+                priority_class = "ats-recommendation-high"
+            elif rec["priority"] == "Medium":
+                priority_class = "ats-recommendation-medium"
+            
+            st.markdown(f"""
+            <div class="ats-recommendation-item {priority_class}">
+                {rec['icon']} {rec['text']}
+            </div>
+            """, unsafe_allow_html=True)
+    
+    # Show breakdown in expander
+    with st.expander("📊 View Detailed Breakdown"):
+        breakdown = ats_result["breakdown"]
+        for category, data in breakdown.items():
+            category_name = category.replace("_", " ").title()
+            max_score = data.get("max_score", data.get("max", 1))  # Handle both key names
+            score_pct = int((data["score"] / max_score) * 100) if max_score > 0 else 0
+            st.markdown(f"""
+            <div class="ats-breakdown-item">
+                <span class="ats-breakdown-label">{category_name}</span>
+                <span class="ats-breakdown-score">{data['score']}/{max_score} ({score_pct}%)</span>
+            </div>
+            """, unsafe_allow_html=True)
+
+
+def display_salary_card(salary_data: dict):
+    """Display salary estimation card."""
+    min_sal = salary_data["min"]
+    median_sal = salary_data["median"]
+    max_sal = salary_data["max"]
+    confidence = salary_data["confidence"]
+    
+    confidence_class = f"salary-confidence-{confidence}"
+    
+    st.markdown(f"""
+    <div class="salary-card">
+        <div class="salary-label">Estimated Salary Range</div>
+        <div class="salary-range">
+            ${min_sal:,} - ${max_sal:,}
+        </div>
+        <div class="salary-median">
+            Median: ${median_sal:,} USD/year
+        </div>
+        <span class="salary-confidence {confidence_class}">
+            {confidence.upper()} CONFIDENCE
+        </span>
+    </div>
+    """, unsafe_allow_html=True)
+    
+    # Contributing factors
+    if salary_data["factors"]:
+        st.markdown("**Contributing Factors:**")
+        factors_html = "".join([
+            f'<span class="salary-factor-badge">{factor}</span>'
+            for factor in salary_data["factors"]
+        ])
+        st.markdown(f'<div class="salary-factors">{factors_html}</div>', unsafe_allow_html=True)
+    
+    # Insights
+    insights = get_salary_insights(salary_data, None)
+    if insights:
+        st.markdown('<div class="salary-insights">', unsafe_allow_html=True)
+        for insight in insights:
+            st.markdown(f'<div class="salary-insight-item">{insight}</div>', unsafe_allow_html=True)
+        st.markdown('</div>', unsafe_allow_html=True)
+
+
+def display_analytics_dashboard(
+    profile_data: dict,
+    ats_result: dict,
+    salary_data: dict,
+    recommendations: list,
+    extracted_skills: list,
+    domain: str
+):
+    """Display comprehensive analytics dashboard."""
+    st.markdown("""
+    <div class="analytics-header">
+        <h2 class="analytics-title">📊 Career Analytics Dashboard</h2>
+        <p class="analytics-subtitle">Comprehensive analysis of your career profile</p>
+    </div>
+    """, unsafe_allow_html=True)
+    
+    # Key Metrics Row
+    col1, col2, col3, col4 = st.columns(4)
+    
+    with col1:
+        st.markdown(f"""
+        <div class="metric-card">
+            <div class="metric-icon">💪</div>
+            <div class="metric-value">{profile_data['percentage']}%</div>
+            <div class="metric-label">Profile Strength</div>
+            <div class="metric-sublabel">{profile_data['rating']}</div>
+        </div>
+        """, unsafe_allow_html=True)
+    
+    with col2:
+        st.markdown(f"""
+        <div class="metric-card">
+            <div class="metric-icon">🎯</div>
+            <div class="metric-value">{ats_result['score']}</div>
+            <div class="metric-label">ATS Score</div>
+            <div class="metric-sublabel">{ats_result['rating']}</div>
+        </div>
+        """, unsafe_allow_html=True)
+    
+    with col3:
+        median_k = salary_data['median'] // 1000
+        st.markdown(f"""
+        <div class="metric-card">
+            <div class="metric-icon">💰</div>
+            <div class="metric-value">${median_k}K</div>
+            <div class="metric-label">Est. Salary</div>
+            <div class="metric-sublabel">Median Annual</div>
+        </div>
+        """, unsafe_allow_html=True)
+    
+    # Market insights
+    market_insights = get_market_insights(domain, extracted_skills)
+    
+    with col4:
+        st.markdown(f"""
+        <div class="metric-card">
+            <div class="metric-icon">📈</div>
+            <div class="metric-value" style="color: {market_insights['color']}; font-size: 1.5rem;">
+                {market_insights['demand_level']}
+            </div>
+            <div class="metric-label">Market Demand</div>
+            <div class="metric-sublabel">{len(extracted_skills)} Skills</div>
+        </div>
+        """, unsafe_allow_html=True)
+    
+    st.markdown("")
+    
+    # Skill Gap Analysis
+    skill_gaps = analyze_skill_gaps(extracted_skills, recommendations)
+    
+    if skill_gaps["critical_gaps"] or skill_gaps["important_gaps"]:
+        st.markdown('<div class="skill-gap-section">', unsafe_allow_html=True)
+        st.markdown('<h3 class="skill-gap-header">🎓 Top Skills to Learn</h3>', unsafe_allow_html=True)
+        
+        # Show critical gaps
+        for gap in skill_gaps["critical_gaps"][:3]:
+            st.markdown(f"""
+            <div class="skill-gap-item">
+                <span class="skill-gap-name">{escape_html(gap['skill'])}</span>
+                <span class="skill-gap-priority priority-high">{gap['priority']} Priority</span>
+            </div>
+            """, unsafe_allow_html=True)
+        
+        # Show important gaps
+        for gap in skill_gaps["important_gaps"][:2]:
+            st.markdown(f"""
+            <div class="skill-gap-item">
+                <span class="skill-gap-name">{escape_html(gap['skill'])}</span>
+                <span class="skill-gap-priority priority-medium">{gap['priority']} Priority</span>
+            </div>
+            """, unsafe_allow_html=True)
+        
+        st.markdown('</div>', unsafe_allow_html=True)
+    
+    st.markdown("")
+    
+    # Improvement Roadmap
+    roadmap = generate_improvement_roadmap(profile_data, skill_gaps, market_insights)
+    
+    if roadmap:
+        st.markdown("### 🗺️ Career Improvement Roadmap")
+        st.markdown("*Prioritized action plan for career growth*")
+        
+        st.markdown('<div class="roadmap-container">', unsafe_allow_html=True)
+        for item in roadmap:
+            item_class = ""
+            if item["impact"] == "High":
+                item_class = "roadmap-item-high"
+            elif item["impact"] == "Medium":
+                item_class = "roadmap-item-medium"
+            
+            st.markdown(f"""
+            <div class="roadmap-item {item_class}">
+                <div class="roadmap-timeline">📅 {item['timeline']}</div>
+                <div class="roadmap-action">{item['action']}</div>
+                <div class="roadmap-details">{item['details']}</div>
+                <div class="roadmap-badges">
+                    <span class="roadmap-badge roadmap-badge-impact">Impact: {item['impact']}</span>
+                    <span class="roadmap-badge roadmap-badge-effort">Effort: {item['effort']}</span>
+                </div>
+            </div>
+            """, unsafe_allow_html=True)
+        
+        st.markdown('</div>', unsafe_allow_html=True)
+    
+    st.markdown("")
+    
+    # Market Insights Card
+    if market_insights["trending_skills"]:
+        st.markdown("""
+        <div class="market-insight-card">
+            <h3 style="color: #006666; margin-top: 0;">🔥 Trending Skills in Your Field</h3>
+        </div>
+        """, unsafe_allow_html=True)
+        
+        for skill in market_insights["trending_skills"][:3]:
+            st.markdown(f"""
+            <div class="trending-skill-item">
+                <div class="trending-skill-name">{skill['skill']}</div>
+                <div class="trending-skill-reason">{skill['reason']}</div>
+            </div>
+            """, unsafe_allow_html=True)
 
 
 def render():

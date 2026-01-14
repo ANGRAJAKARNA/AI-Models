@@ -1,12 +1,12 @@
-# Smart Resume Recommender - Makefile
+# CareerMatch AI - Makefile
 # Common commands for development and deployment
 
 .PHONY: install run test docker-build docker-run clean lint help
 
 # Default target
 help:
-	@echo "Smart Resume Recommender - Available Commands"
-	@echo "=============================================="
+	@echo "CareerMatch AI - Available Commands"
+	@echo "===================================="
 	@echo "  make install      - Install Python dependencies"
 	@echo "  make run          - Run Streamlit app locally"
 	@echo "  make test         - Run pytest tests"

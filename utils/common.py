@@ -367,6 +367,9 @@ def render_custom_css():
         }
         
         /* Sidebar styling */
+        /* Hide default Streamlit page navigation */
+        [data-testid="stSidebarNav"] {display: none !important;}
+        
         [data-testid="stSidebar"] {
             background: linear-gradient(180deg, #006666 0%, #004d4d 100%);
         }
@@ -442,6 +445,424 @@ def render_custom_css():
         ::-webkit-scrollbar-thumb:hover {
             background: #006666;
         }
+        
+        /* ============================================
+           NEW FEATURES - ATS, SALARY, ANALYTICS
+           ============================================ */
+        
+        /* ATS Score Card */
+        .ats-score-container {
+            background: white;
+            border-radius: 16px;
+            padding: 25px;
+            box-shadow: 0 4px 20px rgba(0, 102, 102, 0.08);
+            border: 1px solid #e0f7f7;
+            margin-bottom: 20px;
+        }
+        
+        .ats-score-circle {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: 700;
+            margin: 0 auto 15px;
+            border: 6px solid;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .ats-score-text {
+            text-align: center;
+            font-size: 0.9rem;
+            color: #64748b;
+            margin-bottom: 20px;
+        }
+        
+        .ats-score-rating {
+            text-align: center;
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        
+        .ats-recommendations {
+            margin-top: 15px;
+        }
+        
+        .ats-recommendation-item {
+            padding: 10px 15px;
+            margin: 8px 0;
+            background: #f8fafc;
+            border-left: 4px solid #00a99d;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+        
+        .ats-recommendation-high {
+            border-left-color: #ef4444;
+            background: #fef2f2;
+        }
+        
+        .ats-recommendation-medium {
+            border-left-color: #f59e0b;
+            background: #fffbeb;
+        }
+        
+        .ats-breakdown-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid #e0f7f7;
+        }
+        
+        .ats-breakdown-label {
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+        
+        .ats-breakdown-score {
+            font-weight: 600;
+            color: #006666;
+        }
+        
+        /* Salary Card */
+        .salary-card {
+            background: linear-gradient(135deg, #e0f7f7 0%, #f0fffe 100%);
+            border: 2px solid #00a99d;
+            border-radius: 16px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0, 102, 102, 0.1);
+            margin-bottom: 20px;
+        }
+        
+        .salary-label {
+            font-size: 0.9rem;
+            color: #64748b;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+        
+        .salary-range {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #006666;
+            margin: 15px 0;
+            line-height: 1.2;
+        }
+        
+        .salary-median {
+            font-size: 1.1rem;
+            color: #00a99d;
+            margin-top: 10px;
+        }
+        
+        .salary-confidence {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-top: 10px;
+            text-transform: uppercase;
+        }
+        
+        .salary-confidence-high {
+            background: #d1fae5;
+            color: #065f46;
+        }
+        
+        .salary-confidence-medium {
+            background: #fef3c7;
+            color: #92400e;
+        }
+        
+        .salary-confidence-low {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+        
+        .salary-factors {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 15px;
+        }
+        
+        .salary-factor-badge {
+            background: white;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            color: #006666;
+            border: 1px solid #00a99d;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+        }
+        
+        .salary-insights {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #00a99d;
+        }
+        
+        .salary-insight-item {
+            font-size: 0.9rem;
+            color: #006666;
+            padding: 5px 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        /* Analytics Dashboard */
+        .analytics-dashboard {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 8px 30px rgba(0, 102, 102, 0.1);
+            margin: 30px 0;
+            border: 1px solid #e0f7f7;
+        }
+        
+        .analytics-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .analytics-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #006666;
+            margin-bottom: 10px;
+        }
+        
+        .analytics-subtitle {
+            font-size: 1rem;
+            color: #64748b;
+        }
+        
+        .metric-card {
+            background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            border: 1px solid #e0f7f7;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        .metric-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 102, 102, 0.15);
+            border-color: #00a99d;
+        }
+        
+        .metric-icon {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+        
+        .metric-value {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #00a99d;
+            line-height: 1.2;
+            margin: 10px 0;
+        }
+        
+        .metric-label {
+            font-size: 0.9rem;
+            color: #64748b;
+            margin-top: 5px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .metric-trend {
+            font-size: 0.85rem;
+            color: #10b981;
+            margin-top: 5px;
+            font-weight: 500;
+        }
+        
+        .metric-trend-down {
+            color: #ef4444;
+        }
+        
+        .metric-sublabel {
+            font-size: 0.8rem;
+            color: #94a3b8;
+            margin-top: 5px;
+        }
+        
+        /* Roadmap Timeline */
+        .roadmap-container {
+            margin-top: 25px;
+        }
+        
+        .roadmap-item {
+            background: #f8fafc;
+            border-left: 4px solid #00a99d;
+            border-radius: 8px;
+            padding: 15px 20px;
+            margin: 12px 0;
+            position: relative;
+        }
+        
+        .roadmap-item-high {
+            border-left-color: #ef4444;
+            background: #fef2f2;
+        }
+        
+        .roadmap-item-medium {
+            border-left-color: #f59e0b;
+            background: #fffbeb;
+        }
+        
+        .roadmap-timeline {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #00a99d;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .roadmap-action {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 5px;
+        }
+        
+        .roadmap-details {
+            font-size: 0.85rem;
+            color: #64748b;
+            line-height: 1.5;
+        }
+        
+        .roadmap-badges {
+            display: flex;
+            gap: 8px;
+            margin-top: 8px;
+        }
+        
+        .roadmap-badge {
+            font-size: 0.7rem;
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-weight: 500;
+        }
+        
+        .roadmap-badge-impact {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+        
+        .roadmap-badge-effort {
+            background: #e0e7ff;
+            color: #4338ca;
+        }
+        
+        /* Skill Gap Analysis */
+        .skill-gap-section {
+            margin: 20px 0;
+        }
+        
+        .skill-gap-header {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #006666;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e0f7f7;
+        }
+        
+        .skill-gap-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 15px;
+            margin: 8px 0;
+            background: #f8fafc;
+            border-radius: 8px;
+            border-left: 3px solid #00a99d;
+        }
+        
+        .skill-gap-name {
+            font-weight: 500;
+            color: #1e293b;
+            flex: 1;
+        }
+        
+        .skill-gap-priority {
+            font-size: 0.75rem;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-weight: 600;
+            margin-left: 10px;
+        }
+        
+        .priority-high {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+        
+        .priority-medium {
+            background: #fef3c7;
+            color: #92400e;
+        }
+        
+        .priority-low {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+        
+        /* Market Insights */
+        .market-insight-card {
+            background: linear-gradient(135deg, #f0fffe 0%, #e0f7f7 100%);
+            border-radius: 12px;
+            padding: 20px;
+            margin: 15px 0;
+            border: 1px solid #00a99d;
+        }
+        
+        .market-demand-badge {
+            display: inline-block;
+            padding: 8px 20px;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        
+        .trending-skill-item {
+            background: white;
+            padding: 12px 15px;
+            margin: 8px 0;
+            border-radius: 8px;
+            border-left: 3px solid #10b981;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+        }
+        
+        .trending-skill-name {
+            font-weight: 600;
+            color: #006666;
+            margin-bottom: 4px;
+        }
+        
+        .trending-skill-reason {
+            font-size: 0.85rem;
+            color: #64748b;
+        }
     </style>
     """, unsafe_allow_html=True)
 
@@ -489,6 +910,9 @@ def render_hub_css():
         /* ============================================
            SIDEBAR - CYBER PANEL
            ============================================ */
+        /* Hide default Streamlit page navigation */
+        [data-testid="stSidebarNav"] {display: none !important;}
+        
         [data-testid="stSidebar"] {
             background: linear-gradient(180deg, 
                 rgba(0, 20, 20, 0.98) 0%, 

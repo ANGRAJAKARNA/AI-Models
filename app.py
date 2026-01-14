@@ -2,8 +2,8 @@
 AI Model Hub - Main Application Entry Point.
 
 A unified platform for multiple AI/ML models including:
-- Smart Resume Recommender
-- Finance AI (Coming Soon)
+- CareerMatch AI (Resume Recommender)
+- Personal Meeting AI (Coming Soon)
 - Healthcare AI (Coming Soon)
 - Movie Recommender (Coming Soon)
 
@@ -22,7 +22,7 @@ import streamlit as st
 
 from utils.common import render_hub_css
 from utils.auth import track_page_visit
-from pages import resume_recommender, finance_ai, healthcare_ai, movie_recommender
+from pages import resume_recommender, personal_meeting, healthcare_ai, movie_recommender
 from pages.auth import login, register, admin_dashboard
 
 
@@ -122,24 +122,24 @@ def render_home_page():
             st.rerun()
     
     with col2:
-        # Finance AI Card (Coming Soon)
+        # Personal Meeting AI Card (Coming Soon)
         st.markdown("""
         <div class="model-card coming-soon">
             <div>
                 <div class="model-icon">◈</div>
-                <div class="model-title">Financial Core</div>
+                <div class="model-title">Meeting Assistant</div>
                 <div class="model-desc">
-                    Predictive market analysis engine. Stock forecasting 
-                    algorithms, trend detection matrices, risk assessment 
-                    and portfolio optimization protocols.
+                    AI-powered meeting coordination system. Smart scheduling, 
+                    real-time transcription, action item extraction, and 
+                    intelligent meeting summary generation.
                 </div>
             </div>
             <span class="status-badge status-coming-soon">◌ PENDING</span>
         </div>
         """, unsafe_allow_html=True)
         
-        if st.button("◇ VIEW SPECS", key="btn_finance", use_container_width=True):
-            st.session_state.current_page = "finance"
+        if st.button("◇ VIEW SPECS", key="btn_personal_meeting", use_container_width=True):
+            st.session_state.current_page = "personal_meeting"
             st.rerun()
         
         st.markdown("<br>", unsafe_allow_html=True)
@@ -203,11 +203,11 @@ def render_resume_with_tracking():
     resume_recommender.render()
 
 
-def render_finance_with_tracking():
-    """Render finance AI with page visit tracking."""
+def render_personal_meeting_with_tracking():
+    """Render personal meeting AI with page visit tracking."""
     if st.session_state.get('authenticated') and st.session_state.get('user'):
-        track_page_visit(st.session_state.user.get('email', ''), 'Finance AI')
-    finance_ai.render()
+        track_page_visit(st.session_state.user.get('email', ''), 'Personal Meeting AI')
+    personal_meeting.render()
 
 
 def render_healthcare_with_tracking():
@@ -267,8 +267,8 @@ def main():
         render_home_page()
     elif current_page == "resume":
         render_resume_with_tracking()
-    elif current_page == "finance":
-        render_finance_with_tracking()
+    elif current_page == "personal_meeting":
+        render_personal_meeting_with_tracking()
     elif current_page == "healthcare":
         render_healthcare_with_tracking()
     elif current_page == "movie":

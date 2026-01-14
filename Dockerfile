@@ -1,4 +1,4 @@
-# Smart Resume Recommender - Docker Image
+# CareerMatch AI - Docker Image
 # Based on Python 3.10 slim for smaller image size
 
 FROM python:3.10-slim
