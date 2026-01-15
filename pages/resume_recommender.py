@@ -1367,4 +1367,3 @@ def render():
     else:
         st.session_state.resume_page = "landing"
         render_landing_page()
-
